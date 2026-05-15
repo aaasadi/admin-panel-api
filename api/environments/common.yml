@@ -1,0 +1,6 @@
+name: Common
+variables:
+  - name: PATH
+    value: http://localhost:3000
+  - secret: true
+    name: TOKEN
