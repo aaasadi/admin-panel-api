@@ -1,22 +1,15 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Patch, Post, Put } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post } from "@nestjs/common";
 import { UserCreateDto } from "dto/user-create.dto";
 import { UserUpdateDto } from "dto/user-update.dto";
-import { UsersService } from "services/users.service";
+import { UserService } from "services/user.service";
 
 @Controller("users")
 export class UsersController {
-    constructor(private usersService: UsersService) { }
+    constructor(private usersService: UserService) { }
 
     @Get()
     async findAllUsers() {
         return this.usersService.findAll();
-    }
-
-    @Get(":id/find")
-    async findOneUser(@Param("id", ParseIntPipe) id: number) {
-        const user = await this.usersService.findOneById(id);
-        const { password, ...safeUserData } = user;
-        return safeUserData;
     }
 
     @Post("create")
@@ -26,9 +19,16 @@ export class UsersController {
         return safeUserData;
     }
 
-    @Patch(":id/update")
+    @Get(":userId/find")
+    async findOneUser(@Param("userId", ParseUUIDPipe) id: string) {
+        const user = await this.usersService.findOneById(id, { profile: true, role: true });
+        const { password, ...safeUserData } = user;
+        return safeUserData;
+    }
+
+    @Patch(":userId/update")
     async upadteUser(
-        @Param("id", ParseIntPipe) id: number,
+        @Param("userId", ParseUUIDPipe) id: string,
         @Body() dto: UserUpdateDto
     ) {
         const user = await this.usersService.findOneById(id);
@@ -36,8 +36,8 @@ export class UsersController {
         return safeUserData;
     }
 
-    @Delete(":id/delete")
-    async deleteUser(@Param("id") id: number) {
+    @Delete(":userId/delete")
+    async deleteUser(@Param("userId", ParseUUIDPipe) id: string) {
         const user = await this.usersService.findOneById(id);
         await this.usersService.remove(user.id);
         return { message: `User with id ${id} removed successfuly` }

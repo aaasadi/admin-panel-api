@@ -8,13 +8,14 @@ http:
   url: "{{PATH}}/users/create"
   body:
     type: json
-    data: |-
+    data: |+
       {
         "username": "admin2",
         "password": "admin",
         "firstName": "amir abbas",
         "lastName": "asadi"
       }
+
   auth: inherit
 
 settings:

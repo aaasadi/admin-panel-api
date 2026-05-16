@@ -3,4 +3,5 @@ export class UserCreateDto {
     password!: string;
     firstName!: string;
     lastName!: string;
+    roleId!: number;
 }

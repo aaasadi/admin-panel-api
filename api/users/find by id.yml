@@ -8,7 +8,7 @@ http:
   url: "{{PATH}}/users/:id/find"
   params:
     - name: id
-      value: "2"
+      value: 2bc37bed-e67a-4d40-a01b-768777587579
       type: path
   auth: inherit
 

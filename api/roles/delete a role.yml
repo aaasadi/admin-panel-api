@@ -1,0 +1,19 @@
+info:
+  name: delete a role
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{PATH}}/roles/:id/delete"
+  params:
+    - name: id
+      value: 71731014-5d25-4db1-8def-13e11302fd6f
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

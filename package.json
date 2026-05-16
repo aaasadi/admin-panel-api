@@ -18,9 +18,8 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "migration:generate": "npm run build && typeorm migration:generate ./src/migrations/Init -d dist/data-source.js",
-    "migration:run": "tsc && typeorm migration:run -d dist/data-source.js",
-    "migration:revert": "tsc && typeorm migration:revert -d dist/data-source.js"
+    "db:seed": "ts-node -r tsconfig-paths/register src/database/seed.ts",
+    "db:clean": "ts-node -r tsconfig-paths/register src/database/clean.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

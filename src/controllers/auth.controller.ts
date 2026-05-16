@@ -26,11 +26,4 @@ export class AuthController {
             throw new InternalServerErrorException();
         }
     }
-
-    @Get("profile")
-    async profile(@Request() req) {
-        const user = await this.authService.profile(req.user.id);
-        const { password, isActive, ...safeProfileData } = user;
-        return safeProfileData;
-    }
 }

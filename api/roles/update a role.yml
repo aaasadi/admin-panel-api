@@ -1,0 +1,23 @@
+info:
+  name: update a role
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{PATH}}/roles/:id/update"
+  params:
+    - name: id
+      value: f133f0e8-c328-4b6c-93eb-b99e868e1949
+      type: path
+  body:
+    type: json
+    data: |
+      {"label": "administrator"}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

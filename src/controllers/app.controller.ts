@@ -1,14 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from '../services/app.service';
+import { AppService } from 'services/app.service';
 import { Public } from 'decorators/guard.decorator';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) { }
+  constructor(private appService: AppService) { }
 
   @Public()
   @Get()
-  getHello() {
-    return this.appService.sayHello();
+  info() {
+    return this.appService.getInfo();
   }
 }

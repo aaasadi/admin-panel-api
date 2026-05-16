@@ -1,4 +1,4 @@
-name: Common
+name: admin
 variables:
   - name: PATH
     value: http://localhost:3000
