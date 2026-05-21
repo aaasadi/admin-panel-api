@@ -4,7 +4,7 @@ import { Public } from 'decorators/guard.decorator';
 
 @Controller()
 export class AppController {
-  constructor(private appService: AppService) { }
+  constructor(private appService: AppService) {}
 
   @Public()
   @Get()
